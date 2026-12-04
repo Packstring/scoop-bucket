@@ -1,42 +1,24 @@
-# Scoop Bucket Template
+# Packstring Scoop bucket
 
-<!-- Uncomment the following line after replacing placeholders -->
-<!-- [![Tests](https://github.com/<username>/<bucketname>/actions/workflows/ci.yml/badge.svg)](https://github.com/<username>/<bucketname>/actions/workflows/ci.yml) [![Excavator](https://github.com/<username>/<bucketname>/actions/workflows/excavator.yml/badge.svg)](https://github.com/<username>/<bucketname>/actions/workflows/excavator.yml) -->
+[![Tests](https://github.com/Packstring/scoop-bucket/actions/workflows/ci.yml/badge.svg)](https://github.com/Packstring/scoop-bucket/actions/workflows/ci.yml) [![Excavator](https://github.com/Packstring/scoop-bucket/actions/workflows/excavator.yml/badge.svg)](https://github.com/Packstring/scoop-bucket/actions/workflows/excavator.yml)
 
-Template bucket for [Scoop](https://scoop.sh), the Windows command-line installer.
+[Scoop](https://scoop.sh) manifest for [Packstring](https://github.com/Packstring/packstring), a Windows GUI for llama-swap and llama.cpp that runs a different model on each GPU.
 
-## How do I use this template?
-
-1. Generate your own copy of this repository with the "Use this template"
-   button.
-2. Allow all GitHub Actions:
-   - Navigate to `Settings` - `Actions` - `General` - `Actions permissions`.
-   - Select `Allow all actions and reusable workflows`.
-   - Then `Save`.
-3. Workflow permissions:
-   - Navigate to `Settings` - `Actions` - `General` - `Workflow permissions`.
-   - Ensure `Read repository contents and packages permissions` is selected.
-   - Then `Save`.
-4. Document the bucket in `README.md`.
-5. Replace the placeholder repository string in `bin/auto-pr.ps1`.
-6. Create new manifests by copying `bucket/app-name.json.template` to
-   `bucket/<app-name>.json`.
-7. Commit and push changes.
-8. If you'd like your bucket to be indexed on `https://scoop.sh`, add the
-   topic `scoop-bucket` to your repository.
-
-## How do I install these manifests?
-
-After manifests have been committed and pushed, run the following:
+## Install
 
 ```pwsh
-scoop bucket add <bucketname> https://github.com/<username>/<bucketname>
-scoop install <bucketname>/<manifestname>
+scoop bucket add packstring https://github.com/Packstring/scoop-bucket
+scoop install packstring/packstring
 ```
 
-## How do I contribute new manifests?
+Scoop adds a Packstring shortcut to the Start menu. Update with `scoop update packstring`.
 
-To make a new manifest contribution, please read the [Contributing
-Guide](https://github.com/ScoopInstaller/.github/blob/main/.github/CONTRIBUTING.md)
-and [App Manifests](https://github.com/ScoopInstaller/Scoop/wiki/App-Manifests)
-wiki page.
+The Windows build is not code-signed yet, so SmartScreen may warn the first time it runs. Scoop checks the download against the SHA-256 published with each [release](https://github.com/Packstring/packstring/releases).
+
+## How it stays current
+
+The Excavator workflow checks for a new Packstring release every 4 hours and updates `bucket/packstring.json`, taking the hash from the release's `.sha256` file.
+
+## Problems
+
+Report problems with Packstring itself in the [main repository](https://github.com/Packstring/packstring/issues). Use this repository's issues only for problems with the Scoop manifest, such as a hash mismatch.
