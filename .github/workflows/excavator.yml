@@ -3,7 +3,7 @@ name: Excavator
 on:
   workflow_dispatch:
   schedule:
-    # run every 4 hours
+    # Run every 4 hours (at :20 past, UTC) to pick up new Packstring releases.
     - cron: '20 */4 * * *'
 
 permissions:
