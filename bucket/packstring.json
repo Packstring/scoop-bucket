@@ -1,12 +1,12 @@
 {
-    "version": "0.1.33",
+    "version": "0.1.34",
     "description": "Run a different model on each GPU, including mixed NVIDIA and AMD cards, from one Windows app on top of llama-swap.",
     "homepage": "https://github.com/Packstring/packstring",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Packstring/packstring/releases/download/v0.1.33/packstring-0.1.33-windows-amd64.zip",
-            "hash": "3ed9c262ed97c723b9ee54866c3cf13d04846e4fad3d63bb8d3ff738b1a273bf"
+            "url": "https://github.com/Packstring/packstring/releases/download/v0.1.34/packstring-0.1.34-windows-amd64.zip",
+            "hash": "cde09df301b032dbef5af8fb5489c8fd03da020a16ebff5cc32a2e06c50b62b6"
         }
     },
     "shortcuts": [
