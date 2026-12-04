@@ -1,6 +1,6 @@
 param(
     # overwrite upstream param
-    [String]$upstream = "Packstring/scoop-bucket:main"
+    [String]$upstream = "Packstring/scoop-bucket:master"
 )
 
 if (!$env:SCOOP_HOME) { $env:SCOOP_HOME = Convert-Path (scoop prefix scoop) }
